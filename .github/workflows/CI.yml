@@ -1,6 +1,6 @@
-# Runs Ruff to check Python code for linting errors.
+# Runs Ruff and ty to check Python code for linting errors.
 
-name: Ruff
+name: Code style checker
 
 # Controls when the workflow will run
 on: 
