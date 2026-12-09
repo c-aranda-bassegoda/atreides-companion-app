@@ -3,7 +3,7 @@
 name: Code style checker
 
 # Controls when the workflow will run
-on: 
+on:
   # Triggers the workflow on push or pull request events but only for the "main" branch
   push:
     branches: [ "main" ]
@@ -25,15 +25,17 @@ jobs:
       # Get the repository contents.
       - uses: actions/checkout@v4
 
-      # Install the Python version used by the project.
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.13"
-          
-      # Python environment and dependencies.
+      # Install uv; the Python version comes from .python-version in the project.
       - name: Install uv
-        uses: astral-sh/setup-uv@v6
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+          cache-python: true
 
+      - name: Install project Python
+        run: uv python install
+
+      # Python environment and dependencies.
       - name: Install dependencies
         run: uv sync --locked
 
@@ -44,5 +46,3 @@ jobs:
       # Check type correctness using ty.
       - name: Run ty
         run: uv run ty check
-
-     
