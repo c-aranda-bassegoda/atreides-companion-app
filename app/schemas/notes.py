@@ -1,4 +1,4 @@
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import MISSING, BaseModel, ConfigDict, Field
 
 
 class NoteInput(BaseModel):
@@ -7,8 +7,8 @@ class NoteInput(BaseModel):
 
 
 class NoteUpdate(BaseModel):
-    title: str | None = Field(default=None, min_length=1, max_length=200)
-    content: str | None = None
+    title: str | MISSING = Field(default=MISSING, min_length=1, max_length=200)
+    content: str | MISSING = MISSING
 
 
 class NoteOutput(NoteInput):

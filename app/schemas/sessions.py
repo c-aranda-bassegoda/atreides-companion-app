@@ -1,4 +1,4 @@
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import MISSING, BaseModel, ConfigDict, Field
 
 
 class SessionInput(BaseModel):
@@ -8,6 +8,10 @@ class SessionInput(BaseModel):
 class SessionOutput(SessionInput):
     model_config = ConfigDict(from_attributes=True)
     id: int
+
+
+class SessionUpdate(BaseModel):
+    name: str | MISSING = Field(default=MISSING, min_length=1, max_length=200)
 
 
 class SessionDetail(SessionOutput):

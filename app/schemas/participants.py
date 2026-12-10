@@ -1,6 +1,6 @@
 from enum import StrEnum
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import MISSING, BaseModel, ConfigDict, Field
 
 
 class FactionName(StrEnum):
@@ -22,9 +22,18 @@ class PlayerOutput(PlayerInput):
     session_id: int
 
 
+class PlayerUpdate(BaseModel):
+    name: str | MISSING = Field(default=MISSING, min_length=1, max_length=200)
+
+
 class FactionInput(BaseModel):
     name: FactionName
     player_id: int
+
+
+class FactionUpdate(BaseModel):
+    name: FactionName | MISSING = MISSING
+    player_id: int | MISSING = MISSING
 
 
 class FactionOutput(FactionInput):

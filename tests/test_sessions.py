@@ -38,6 +38,8 @@ def test_players_and_factions() -> None:
                 assert (await client.post(f"{root}/factions", json={"name": "fremen", "player_id": player["id"]})).status_code == 201
                 assert (await client.post(f"{root}/factions", json={"name": "atreides", "player_id": player["id"]})).status_code == 409
                 assert len((await client.get(root)).json()["factions"]) == 2
+                assert (await client.patch(f"{root}/factions/{atreides['id']}", json={"name": "emperor"})).json()["player_id"] == player["id"]
+                assert (await client.patch(f"{root}/factions/{atreides['id']}", json={"player_id": None})).status_code == 422
                 assert (await client.delete(f"{root}/players/{player['id']}")).status_code == 409
                 with SessionLocal() as db:
                     db.add(TreacheryObservation(session_id=session["id"], faction_id=atreides["id"], confidence="unknown", status="held"))

@@ -30,3 +30,11 @@
 - [x] 5.1 Separate database base, connection and models into `app/db`, and group API schemas for sessions, participants, notes and observations under `app/schemas`; update imports and Alembic wiring, remove obsolete schemas, and verify existing API tests and migrations still work.
 - [x] 5.2 Implement central environment and `.env` configuration shared with Compose, using single-source local PostgreSQL fields, safe URL construction, a separate test database and explicit deployment/test URL overrides; add `.env.example` and verify precedence, escaping and test isolation with meaningful tests.
 - [x] 5.3 Document local and deployment configuration, test setup and existing PostgreSQL volume behavior; verify the documented setup and run Ruff, ty and the PostgreSQL-backed suite with the coverage gate.
+
+## 6. API and testability review
+
+- [x] 6.1 Support partial faction updates and align PATCH nullability with validation and OpenAPI; verify omitted, null and valid values with API and schema tests.
+- [ ] 6.2 Replace generated observation routes with explicit typed endpoints; verify existing observation behavior and OpenAPI tests pass.
+- [ ] 6.3 Move shared database dependencies, scoped lookups and transaction handling out of router modules; verify session isolation and API tests pass.
+- [ ] 6.4 Define typed nested session player and faction responses; verify their API and OpenAPI representations.
+- [ ] 6.5 Split observation tests by behavior and inject isolated database sessions without mutating environment variables; run PostgreSQL-backed tests, Ruff, ty and coverage checks.

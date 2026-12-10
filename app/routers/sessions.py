@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 
 from ..db.models import Faction, GameSession, Player
 from ..db.session import get_db
-from ..schemas.sessions import SessionDetail, SessionInput, SessionOutput
+from ..schemas.sessions import SessionDetail, SessionInput, SessionOutput, SessionUpdate
 
 router = APIRouter(prefix="/sessions", tags=["sessions"], responses={404: {"description": "Session not found"}})
 Db = Annotated[Session, Depends(get_db)]
@@ -48,9 +48,10 @@ def get_session(session_id: int, db: Db) -> dict:
 
 
 @router.patch("/{session_id}", response_model=SessionOutput)
-def update_session(session_id: int, payload: SessionInput, db: Db) -> GameSession:
+def update_session(session_id: int, payload: SessionUpdate, db: Db) -> GameSession:
     result = find_session(db, session_id)
-    result.name = payload.name
+    for key, value in payload.model_dump(exclude_unset=True).items():
+        setattr(result, key, value)
     db.commit()
     return result
 

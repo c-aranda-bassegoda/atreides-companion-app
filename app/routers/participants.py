@@ -6,8 +6,10 @@ from ..db.models import Faction, Player
 from ..schemas.participants import (
     FactionInput,
     FactionOutput,
+    FactionUpdate,
     PlayerInput,
     PlayerOutput,
+    PlayerUpdate,
 )
 from .sessions import Db, find_session
 
@@ -62,9 +64,10 @@ def read_player(session_id: int, item_id: int, db: Db):
 
 
 @router.patch("/players/{item_id}", response_model=PlayerOutput)
-def update_player(session_id: int, item_id: int, payload: PlayerInput, db: Db):
+def update_player(session_id: int, item_id: int, payload: PlayerUpdate, db: Db):
     item = get_item(db, Player, session_id, item_id)
-    item.name = payload.name
+    for key, value in payload.model_dump(exclude_unset=True).items():
+        setattr(item, key, value)
     save(db)
     return item
 
@@ -98,11 +101,13 @@ def read_faction(session_id: int, item_id: int, db: Db):
 
 
 @router.patch("/factions/{item_id}", response_model=FactionOutput)
-def update_faction(session_id: int, item_id: int, payload: FactionInput, db: Db):
+def update_faction(session_id: int, item_id: int, payload: FactionUpdate, db: Db):
     item = get_item(db, Faction, session_id, item_id)
-    get_item(db, Player, session_id, payload.player_id)
-    item.name = payload.name
-    item.player_id = payload.player_id
+    values = payload.model_dump(exclude_unset=True)
+    if "player_id" in values:
+        get_item(db, Player, session_id, values["player_id"])
+    for key, value in values.items():
+        setattr(item, key, value)
     save(db)
     return item
 

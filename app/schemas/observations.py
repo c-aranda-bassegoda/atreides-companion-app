@@ -1,6 +1,6 @@
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import MISSING, BaseModel, ConfigDict, Field
 
 Confidence = Literal["known", "suspected", "unknown"]
 
@@ -20,11 +20,11 @@ class TreacheryInput(BaseModel):
 
 
 class TreacheryUpdate(BaseModel):
-    faction_id: int | None = None
-    card_name: str | None = Field(default=None, min_length=1, max_length=200)
-    confidence: Confidence | None = None
-    status: TreacheryStatus | None = None
-    context: str | None = None
+    faction_id: int | MISSING = MISSING
+    card_name: str | None | MISSING = Field(default=MISSING, min_length=1, max_length=200)
+    confidence: Confidence | MISSING = MISSING
+    status: TreacheryStatus | MISSING = MISSING
+    context: str | None | MISSING = MISSING
 
 
 class TreacheryOutput(TreacheryInput):
@@ -41,10 +41,10 @@ class TraitorInput(BaseModel):
 
 
 class TraitorUpdate(BaseModel):
-    faction_id: int | None = None
-    leader_name: str | None = Field(default=None, min_length=1, max_length=200)
-    confidence: Confidence | None = None
-    context: str | None = None
+    faction_id: int | MISSING = MISSING
+    leader_name: str | MISSING = Field(default=MISSING, min_length=1, max_length=200)
+    confidence: Confidence | MISSING = MISSING
+    context: str | None | MISSING = MISSING
 
 
 class TraitorOutput(TraitorInput):
@@ -61,10 +61,10 @@ class SpiceInput(BaseModel):
 
 
 class SpiceUpdate(BaseModel):
-    card_name: str | None = Field(default=None, min_length=1, max_length=200)
-    position: int | None = Field(default=None, ge=0)
-    status: SpiceStatus | None = None
-    context: str | None = None
+    card_name: str | MISSING = Field(default=MISSING, min_length=1, max_length=200)
+    position: int | MISSING = Field(default=MISSING, ge=0)
+    status: SpiceStatus | MISSING = MISSING
+    context: str | None | MISSING = MISSING
 
 
 class SpiceOutput(SpiceInput):
