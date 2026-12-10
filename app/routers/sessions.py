@@ -6,15 +6,11 @@ from ..dependencies import Db
 from ..schemas.sessions import SessionDetail, SessionInput, SessionOutput, SessionUpdate
 from ..services import find_session
 
-router = APIRouter(prefix="/sessions", tags=["sessions"], responses={404: {"description": "Session not found"}})
-
-
-
-
-
-
-
-
+router = APIRouter(
+    prefix="/sessions",
+    tags=["sessions"],
+    responses={404: {"description": "Session not found"}},
+)
 
 
 @router.post("", response_model=SessionOutput, status_code=status.HTTP_201_CREATED)
@@ -36,7 +32,14 @@ def get_session(session_id: int, db: Db) -> dict:
     item = find_session(db, session_id)
     players = db.scalars(select(Player).where(Player.session_id == session_id)).all()
     factions = db.scalars(select(Faction).where(Faction.session_id == session_id)).all()
-    return {"id": item.id, "name": item.name, "players": [{"id": p.id, "name": p.name} for p in players], "factions": [{"id": f.id, "name": f.name, "player_id": f.player_id} for f in factions]}
+    return {
+        "id": item.id,
+        "name": item.name,
+        "players": [{"id": p.id, "name": p.name} for p in players],
+        "factions": [
+            {"id": f.id, "name": f.name, "player_id": f.player_id} for f in factions
+        ],
+    }
 
 
 @router.patch("/{session_id}", response_model=SessionOutput)

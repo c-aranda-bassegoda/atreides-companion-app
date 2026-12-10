@@ -6,13 +6,11 @@ from ..dependencies import Db
 from ..schemas.notes import NoteInput, NoteOutput, NoteUpdate
 from ..services import find_session
 
-router = APIRouter(prefix="/sessions/{session_id}/notes", tags=["notes"], responses={404: {"description": "Resource not found"}})
-
-
-
-
-
-
+router = APIRouter(
+    prefix="/sessions/{session_id}/notes",
+    tags=["notes"],
+    responses={404: {"description": "Resource not found"}},
+)
 
 
 def get_note(db: Db, session_id: int, note_id: int) -> Note:
@@ -36,7 +34,9 @@ def create_note(session_id: int, payload: NoteInput, db: Db) -> Note:
 @router.get("", response_model=list[NoteOutput])
 def list_notes(session_id: int, db: Db) -> list[Note]:
     find_session(db, session_id)
-    return list(db.scalars(select(Note).where(Note.session_id == session_id).order_by(Note.id)))
+    return list(
+        db.scalars(select(Note).where(Note.session_id == session_id).order_by(Note.id))
+    )
 
 
 @router.get("/{note_id}", response_model=NoteOutput)

@@ -13,7 +13,9 @@ def test_env_file_and_process_overrides(tmp_path):
     assert url.database == "app"
     assert url.password == "p@ss:/word"
     assert "%40" in url.render_as_string(hide_password=False)
-    assert database_url(testing=True, env_file=env_file, environ={}).database == "app_test"
+    assert (
+        database_url(testing=True, env_file=env_file, environ={}).database == "app_test"
+    )
 
 
 def test_explicit_url_overrides_and_test_isolation(tmp_path):
@@ -23,9 +25,26 @@ def test_explicit_url_overrides_and_test_isolation(tmp_path):
         "POSTGRES_TEST_DB=app_test\nPOSTGRES_HOST=localhost\nPOSTGRES_PORT=5432\n"
         "DATABASE_URL=postgresql+psycopg://user:pass@remote/app\n"
     )
-    assert database_url(env_file=env_file, environ={"DATABASE_URL": "postgresql+psycopg://u:p@other/override"}).database == "override"
-    assert database_url(testing=True, env_file=env_file, environ={}).database == "app_test"
-    assert database_url(testing=True, env_file=env_file, environ={"TEST_DATABASE_URL": "postgresql+psycopg://u:p@other/test_override"}).database == "test_override"
+    assert (
+        database_url(
+            env_file=env_file,
+            environ={"DATABASE_URL": "postgresql+psycopg://u:p@other/override"},
+        ).database
+        == "override"
+    )
+    assert (
+        database_url(testing=True, env_file=env_file, environ={}).database == "app_test"
+    )
+    assert (
+        database_url(
+            testing=True,
+            env_file=env_file,
+            environ={
+                "TEST_DATABASE_URL": "postgresql+psycopg://u:p@other/test_override"
+            },
+        ).database
+        == "test_override"
+    )
 
 
 def test_missing_configuration_reports_missing_fields(tmp_path):

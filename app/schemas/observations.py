@@ -21,7 +21,9 @@ class TreacheryInput(BaseModel):
 
 class TreacheryUpdate(BaseModel):
     faction_id: int | MISSING = MISSING
-    card_name: str | None | MISSING = Field(default=MISSING, min_length=1, max_length=200)
+    card_name: str | None | MISSING = Field(
+        default=MISSING, min_length=1, max_length=200
+    )
     confidence: Confidence | MISSING = MISSING
     status: TreacheryStatus | MISSING = MISSING
     context: str | None | MISSING = MISSING

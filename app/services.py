@@ -1,9 +1,18 @@
+from typing import Any
+
 from fastapi import HTTPException
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from .db.models import Faction, GameSession, Player
+from .db.models import (
+    Faction,
+    GameSession,
+    Player,
+    SpiceObservation,
+    TraitorObservation,
+    TreacheryObservation,
+)
 
 
 def find_session(db: Session, session_id: int) -> GameSession:
@@ -13,7 +22,9 @@ def find_session(db: Session, session_id: int) -> GameSession:
     return result
 
 
-def find_participant(db: Session, model: type[Player | Faction], session_id: int, item_id: int):
+def find_participant[Participant: (Player, Faction)](
+    db: Session, model: type[Participant], session_id: int, item_id: int
+) -> Participant:
     find_session(db, session_id)
     item = db.get(model, item_id)
     if item is None or item.session_id != session_id:
@@ -26,10 +37,12 @@ def save(db: Session) -> None:
         db.commit()
     except IntegrityError as exc:
         db.rollback()
-        raise HTTPException(status_code=409, detail="Operation conflicts with existing records") from exc
+        raise HTTPException(
+            status_code=409, detail="Operation conflicts with existing records"
+        ) from exc
 
 
-def find_observation(db: Session, model, session_id: int, item_id: int):
+def find_observation[Observation: (TreacheryObservation, TraitorObservation, SpiceObservation)](db: Session, model: type[Observation], session_id: int, item_id: int) -> Observation:
     find_session(db, session_id)
     item = db.get(model, item_id)
     if item is None or item.session_id != session_id:
@@ -37,7 +50,7 @@ def find_observation(db: Session, model, session_id: int, item_id: int):
     return item
 
 
-def create_observation(db: Session, model, session_id: int, values: dict):
+def create_observation[Observation: (TreacheryObservation, TraitorObservation, SpiceObservation)](db: Session, model: type[Observation], session_id: int, values: dict[str, Any]) -> Observation:
     find_session(db, session_id)
     if "faction_id" in values:
         find_participant(db, Faction, session_id, values["faction_id"])
@@ -48,12 +61,16 @@ def create_observation(db: Session, model, session_id: int, values: dict):
     return item
 
 
-def list_observations(db: Session, model, session_id: int, *order_by):
+def list_observations[Observation: (TreacheryObservation, TraitorObservation, SpiceObservation)](db: Session, model: type[Observation], session_id: int, *order_by) -> list[Observation]:
     find_session(db, session_id)
-    return list(db.scalars(select(model).where(model.session_id == session_id).order_by(*order_by)))
+    return list(
+        db.scalars(
+            select(model).where(model.session_id == session_id).order_by(*order_by)
+        )
+    )
 
 
-def update_observation(db: Session, model, session_id: int, item_id: int, values: dict):
+def update_observation[Observation: (TreacheryObservation, TraitorObservation, SpiceObservation)](db: Session, model: type[Observation], session_id: int, item_id: int, values: dict[str, Any]) -> Observation:
     item = find_observation(db, model, session_id, item_id)
     if "faction_id" in values:
         find_participant(db, Faction, session_id, values["faction_id"])
@@ -63,6 +80,6 @@ def update_observation(db: Session, model, session_id: int, item_id: int, values
     return item
 
 
-def delete_observation(db: Session, model, session_id: int, item_id: int) -> None:
+def delete_observation[Observation: (TreacheryObservation, TraitorObservation, SpiceObservation)](db: Session, model: type[Observation], session_id: int, item_id: int) -> None:
     db.delete(find_observation(db, model, session_id, item_id))
     save(db)

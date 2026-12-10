@@ -13,21 +13,14 @@ from ..schemas.participants import (
 )
 from ..services import find_participant, find_session, save
 
-router = APIRouter(prefix="/sessions/{session_id}", tags=["participants"], responses={404: {"description": "Resource not found"}, 409: {"description": "Conflicting record"}})
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+router = APIRouter(
+    prefix="/sessions/{session_id}",
+    tags=["participants"],
+    responses={
+        404: {"description": "Resource not found"},
+        409: {"description": "Conflicting record"},
+    },
+)
 
 
 @router.post("/players", response_model=PlayerOutput, status_code=201)
@@ -43,7 +36,11 @@ def create_player(session_id: int, payload: PlayerInput, db: Db):
 @router.get("/players", response_model=list[PlayerOutput])
 def list_players(session_id: int, db: Db):
     find_session(db, session_id)
-    return list(db.scalars(select(Player).where(Player.session_id == session_id).order_by(Player.id)))
+    return list(
+        db.scalars(
+            select(Player).where(Player.session_id == session_id).order_by(Player.id)
+        )
+    )
 
 
 @router.get("/players/{item_id}", response_model=PlayerOutput)
@@ -80,7 +77,11 @@ def create_faction(session_id: int, payload: FactionInput, db: Db):
 @router.get("/factions", response_model=list[FactionOutput])
 def list_factions(session_id: int, db: Db):
     find_session(db, session_id)
-    return list(db.scalars(select(Faction).where(Faction.session_id == session_id).order_by(Faction.id)))
+    return list(
+        db.scalars(
+            select(Faction).where(Faction.session_id == session_id).order_by(Faction.id)
+        )
+    )
 
 
 @router.get("/factions/{item_id}", response_model=FactionOutput)
