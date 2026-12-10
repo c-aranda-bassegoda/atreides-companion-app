@@ -3,8 +3,8 @@
 ## 1. Persistence and local setup
 
 - [x] 1.1 Add PostgreSQL, SQLAlchemy, Alembic and any remaining testing dependencies, local Compose configuration with a persistent named database volume, and environment-based connection settings; verify dependencies install and data survives container restart.
-- [ ] 1.2 Create relational models, constraints and initial migration for sessions, participants and observations; verify a fresh database migrates successfully.
-- [ ] 1.3 Document local startup, migration, test setup and localhost-only use; verify the documented steps against a fresh database.
+- [x] 1.2 Create relational models, constraints and initial migration for sessions, participants and observations; verify a fresh database migrates successfully.
+- [x] 1.3 Document local startup, migration, test setup and localhost-only use; verify the documented steps against a fresh database.
 
 ## 2. Sessions and participants
 
