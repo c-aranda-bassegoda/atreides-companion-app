@@ -8,8 +8,8 @@
 
 ## 2. Sessions and participants
 
-- [ ] 2.1 Implement session CRUD and cascade deletion; verify persistence, missing IDs and isolation with PostgreSQL-backed API tests.
-- [ ] 2.2 Implement player and base-game faction assignment management, including multiple factions per player and reference protection; test duplicate assignments and referenced removals.
+- [x] 2.1 Implement session CRUD and cascade deletion; verify persistence, missing IDs and isolation with PostgreSQL-backed API tests.
+- [x] 2.2 Implement player and base-game faction assignment management, including multiple factions per player and reference protection; test duplicate assignments and referenced removals.
 
 ## 3. Notes and observations
 
