@@ -2,6 +2,8 @@
 
 Repository for the Atreides Companion app, an in development companion tool that aids the Atreides player keep track of information during their play session of the Dune 2019 boardgame.
 
+See the [glossary](docs/glossary.md) for base-game terms and the information the app records.
+
 ## Requirements
 
 - [uv](https://docs.astral.sh/uv/getting-started/installation/)
@@ -25,7 +27,13 @@ For database-backed tests, create a separate database once:
 docker compose exec db createdb -U atreides atreides_test
 ```
 
-Set `DATABASE_URL=postgresql+psycopg://atreides:atreides@localhost:5432/atreides_test` when running database tests or migrations for that test database. Never point tests at a database containing data you want to keep.
+Apply the migrations to the test database:
+
+```bash
+DATABASE_URL=postgresql+psycopg://atreides:atreides@localhost:5432/atreides_test uv run alembic upgrade head
+```
+
+Tests default to this separate database. If you set `DATABASE_URL` before running tests, it overrides that default; never point tests at a database containing data you want to keep. Keep PostgreSQL running when using the pre-commit hook.
 
 ### Enable the pre-commit hook
 

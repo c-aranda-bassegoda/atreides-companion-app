@@ -21,6 +21,6 @@
 
 ## 4. Glossary and integration
 
-- [ ] 4.1 Add the base-game glossary and rulebook reference, and link it from the README; verify it covers phases, factions, card concepts, Harkonnen's extra card, and the distinction between holdings and deck observations.
-- [ ] 4.2 Configure CI with a PostgreSQL service, apply migrations and run the pytest suite with the existing greater-than-80% coverage gate; verify the workflow configuration and PostgreSQL-backed suite pass.
-- [ ] 4.3 Run the PostgreSQL-backed API suite, lint and type checks; verify data survives an application restart and report any failures.
+- [x] 4.1 Add the base-game glossary and rulebook reference, and link it from the README; verify it covers phases, factions, card concepts, Harkonnen's extra card, and the distinction between holdings and deck observations.
+- [x] 4.2 Configure CI with a PostgreSQL service, apply migrations and run the pytest suite with the existing greater-than-80% coverage gate; verify the workflow configuration and PostgreSQL-backed suite pass.
+- [x] 4.3 Run the PostgreSQL-backed API suite, lint and type checks; verify data survives an application restart and report any failures.
