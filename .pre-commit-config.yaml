@@ -1,0 +1,23 @@
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff-check
+        args: ["."]
+        pass_filenames: false
+        always_run: true
+
+  - repo: https://github.com/astral-sh/ty-pre-commit
+    rev: v1.3.0
+    hooks:
+      - id: ty
+        args: [--locked]
+
+  - repo: local
+    hooks:
+      - id: pytest
+        name: pytest with coverage
+        entry: uv run --locked pytest --cov=app --cov-report=term-missing --cov-fail-under=80.01
+        language: system
+        pass_filenames: false
+        always_run: true
