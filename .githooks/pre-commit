@@ -1,6 +1,0 @@
-#!/bin/sh
-set -eu
-
-uv run ruff check --output-format=github .
-uv run ty check
-uv run pytest --cov=app --cov-report=term-missing --cov-fail-under=80.01

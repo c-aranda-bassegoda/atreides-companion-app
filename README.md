@@ -35,10 +35,12 @@ Tests use `POSTGRES_TEST_DB` or the `TEST_DATABASE_URL` override. PostgreSQL mus
 ### Enable the pre-commit hook
 
 ```bash
-git config --local core.hooksPath .githooks
+uv run pre-commit install
 ```
 
-The hook runs the checks below against the working tree, including unstaged changes.
+If the previous `.githooks` setup was enabled, first run `git config --local --unset core.hooksPath`.
+
+Run all hooks manually with `uv run pre-commit run --all-files`.
 
 ## Run
 
