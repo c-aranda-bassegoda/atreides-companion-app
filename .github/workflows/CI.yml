@@ -1,6 +1,6 @@
-# Runs Ruff and ty to check Python code for linting errors.
+# Runs code quality checks and the test suite.
 
-name: Code style checker
+name: CI
 
 # Controls when the workflow will run
 on:
@@ -46,3 +46,6 @@ jobs:
       # Check type correctness using ty.
       - name: Run ty
         run: uv run ty check
+
+      - name: Run tests with coverage
+        run: uv run pytest --cov=app --cov-report=term-missing --cov-fail-under=80.01
