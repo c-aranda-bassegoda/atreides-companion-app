@@ -1,0 +1,212 @@
+{
+  "treachery/truthtrance.png": {
+    "effect": "Ask one yes-or-no question; the answer must be truthful."
+  },
+  "treachery/karama.png": {
+    "effect": "Use a Karama effect; see the rulebook for available choices."
+  },
+  "treachery/cheap-hero.png": {
+    "effect": "Use as a leader with zero strength in battle."
+  },
+  "treachery/hajr.png": {
+    "effect": "Move an additional group of forces during movement."
+  },
+  "treachery/family-atomics.png": {
+    "effect": "Destroy the Shield Wall after the first turn."
+  },
+  "treachery/tleilaxu-ghola.png": {
+    "effect": "Revive one leader or up to five forces immediately."
+  },
+  "treachery/maula-pistol.png": {
+    "effect": "Projectile weapon: kills a leader without a shield."
+  },
+  "treachery/chaumas.png": {
+    "effect": "Poison weapon: kills a leader without a snooper."
+  },
+  "treachery/gom-jabbar.png": {
+    "effect": "Poison weapon: kills a leader without a snooper."
+  },
+  "treachery/lasgun.png": {
+    "effect": "Special weapon: see the rulebook for its interaction with a shield."
+  },
+  "treachery/chaumurky.png": {
+    "effect": "Poison weapon: kills a leader without a snooper."
+  },
+  "treachery/ellaca-drug.png": {
+    "effect": "Poison weapon: kills a leader without a snooper."
+  },
+  "treachery/stunner.png": {
+    "effect": "Projectile weapon: kills a leader without a shield."
+  },
+  "treachery/slip-tip.png": {
+    "effect": "Projectile weapon: kills a leader without a shield."
+  },
+  "treachery/crysknife.png": {
+    "effect": "Projectile weapon: kills a leader without a shield."
+  },
+  "treachery/baliset.png": {
+    "effect": "Worthless card; may be played in battle."
+  },
+  "treachery/jubba-cloak.png": {
+    "effect": "Worthless card; may be played in battle."
+  },
+  "treachery/weather-control.png": {
+    "effect": "Control the storm movement for this round."
+  },
+  "treachery/la-la-la.png": {
+    "effect": "Worthless card; may be played in battle."
+  },
+  "treachery/kulon.png": {
+    "effect": "Worthless card; may be played in battle."
+  },
+  "treachery/trip-to-gamont.png": {
+    "effect": "Worthless card; may be played in battle."
+  },
+  "treachery/shield.png": {
+    "effect": "Defense against projectile weapons."
+  },
+  "treachery/snooper.png": {
+    "effect": "Defense against poison weapons."
+  },
+  "treachery/cheap-hero-alternate.png": {
+    "effect": "Use as a leader with zero strength in battle."
+  },
+  "spice-deck/broken-land.png": {
+    "effect": "Place 8 spice in Broken Land."
+  },
+  "spice-deck/cielago-north.png": {
+    "effect": "Place 8 spice in Cielago North."
+  },
+  "spice-deck/hagga-basin.png": {
+    "effect": "Place 6 spice in Hagga Basin."
+  },
+  "spice-deck/shai-hulud.png": {
+    "effect": "Sandworm appears; resolve its effects and the Nexus."
+  },
+  "spice-deck/red-chasm.png": {
+    "effect": "Place 8 spice in Red Chasm."
+  },
+  "spice-deck/rock-outcroppings.png": {
+    "effect": "Place 6 spice in Rock Outcroppings."
+  },
+  "spice-deck/the-great-flat.png": {
+    "effect": "Place 10 spice in The Great Flat."
+  },
+  "spice-deck/old-gap.png": {
+    "effect": "Place 6 spice in Old Gap."
+  },
+  "spice-deck/cielago-south.png": {
+    "effect": "Place 12 spice in Cielago South."
+  },
+  "spice-deck/funeral-plain.png": {
+    "effect": "Place 6 spice in Funeral Plain."
+  },
+  "spice-deck/habbanya-erg.png": {
+    "effect": "Place 8 spice in Habbanya Erg."
+  },
+  "spice-deck/south-mesa.png": {
+    "effect": "Place 10 spice in South Mesa."
+  },
+  "spice-deck/sihaya-ridge.png": {
+    "effect": "Place 6 spice in Sihaya Ridge."
+  },
+  "spice-deck/the-minor-erg.png": {
+    "effect": "Place 8 spice in The Minor Erg."
+  },
+  "spice-deck/habbanya-ridge-flat.png": {
+    "effect": "Place 10 spice in Habbanya Ridge Flat."
+  },
+  "spice-deck/wind-pass-north.png": {
+    "effect": "Place 6 spice in Wind Pass North."
+  },
+  "leaders/emperor/bashar.png": {
+    "strength": 2
+  },
+  "leaders/emperor/burseg.png": {
+    "strength": 3
+  },
+  "leaders/emperor/caid.png": {
+    "strength": 3
+  },
+  "leaders/emperor/captain-aramsham.png": {
+    "strength": 5
+  },
+  "leaders/emperor/hasimir-fenring.png": {
+    "strength": 6
+  },
+  "leaders/fremen/chani.png": {
+    "strength": 6
+  },
+  "leaders/fremen/jamis.png": {
+    "strength": 2
+  },
+  "leaders/fremen/otheym.png": {
+    "strength": 5
+  },
+  "leaders/fremen/shadout-mapes.png": {
+    "strength": 3
+  },
+  "leaders/fremen/stilgar.png": {
+    "strength": 7
+  },
+  "leaders/harkonnen/beast-rabban.png": {
+    "strength": 4
+  },
+  "leaders/harkonnen/captain-iakin-nefud.png": {
+    "strength": 2
+  },
+  "leaders/harkonnen/feyd-rautha.png": {
+    "strength": 6
+  },
+  "leaders/harkonnen/piter-de-vries.png": {
+    "strength": 3
+  },
+  "leaders/harkonnen/umman-kudu.png": {
+    "strength": 1
+  },
+  "leaders/atreides/dr-yueh.png": {
+    "strength": 1
+  },
+  "leaders/atreides/duncan-idaho.png": {
+    "strength": 2
+  },
+  "leaders/atreides/gurney-halleck.png": {
+    "strength": 4
+  },
+  "leaders/atreides/lady-jessica.png": {
+    "strength": 5
+  },
+  "leaders/atreides/thufir-hawat.png": {
+    "strength": 5
+  },
+  "leaders/spacing-guild/esmar-tuek.png": {
+    "strength": 3
+  },
+  "leaders/spacing-guild/master-bewt.png": {
+    "strength": 3
+  },
+  "leaders/spacing-guild/guild-representative.png": {
+    "strength": 1
+  },
+  "leaders/spacing-guild/soo-soo-sook.png": {
+    "strength": 2
+  },
+  "leaders/spacing-guild/staban-tuek.png": {
+    "strength": 5
+  },
+  "leaders/bene-gesserit/alia.png": {
+    "strength": 5
+  },
+  "leaders/bene-gesserit/lady-fenring.png": {
+    "strength": 5
+  },
+  "leaders/bene-gesserit/mother-ramallo.png": {
+    "strength": 5
+  },
+  "leaders/bene-gesserit/princess-irulan.png": {
+    "strength": 5
+  },
+  "leaders/bene-gesserit/wanna-yueh.png": {
+    "strength": 5
+  }
+}
