@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 from ..database import get_db
 from ..models import Faction, GameSession, Player
 
-router = APIRouter(prefix="/sessions", tags=["sessions"])
+router = APIRouter(prefix="/sessions", tags=["sessions"], responses={404: {"description": "Session not found"}})
 Db = Annotated[Session, Depends(get_db)]
 
 

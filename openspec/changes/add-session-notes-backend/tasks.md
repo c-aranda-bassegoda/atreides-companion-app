@@ -13,11 +13,11 @@
 
 ## 3. Notes and observations
 
-- [ ] 3.1 Replace global placeholder notes and their tests with session-scoped note CRUD; test creation, correction, deletion and cross-session access.
-- [ ] 3.2 Implement treachery and traitor observation CRUD, including confidence, unknown treachery card identities and corrections; test session ownership, amending an unknown card and invalid references.
-- [ ] 3.3 Implement ordered Spice Deck observations and next-card status, including corrections and unknown status; test ordering, uniqueness, stale observations and persistence.
-- [ ] 3.4 Implement faction spice holding retrieval and updates with unknown amounts; test zero, null, negative values and isolation.
-- [ ] 3.5 Verify generated OpenAPI describes the session-scoped endpoints and request validation, including PATCH and error responses.
+- [x] 3.1 Replace global placeholder notes and their tests with session-scoped note CRUD; test creation, correction, deletion and cross-session access.
+- [x] 3.2 Implement treachery and traitor observation CRUD, including confidence, unknown treachery card identities and corrections; test session ownership, amending an unknown card and invalid references.
+- [x] 3.3 Implement ordered Spice Deck observations and next-card status, including corrections and unknown status; test ordering, uniqueness, stale observations and persistence.
+- [x] 3.4 Implement faction spice holding retrieval and updates with unknown amounts; test zero, null, negative values and isolation.
+- [x] 3.5 Verify generated OpenAPI describes the session-scoped endpoints and request validation, including PATCH and error responses.
 
 ## 4. Glossary and integration
 

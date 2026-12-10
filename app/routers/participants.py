@@ -8,7 +8,7 @@ from sqlalchemy.exc import IntegrityError
 from ..models import Faction, Player
 from .sessions import Db, find_session
 
-router = APIRouter(prefix="/sessions/{session_id}", tags=["participants"])
+router = APIRouter(prefix="/sessions/{session_id}", tags=["participants"], responses={404: {"description": "Resource not found"}, 409: {"description": "Conflicting record"}})
 
 
 class FactionName(StrEnum):
@@ -54,7 +54,7 @@ def save(db: Db) -> None:
         db.commit()
     except IntegrityError as exc:
         db.rollback()
-        raise HTTPException(status_code=409, detail="Participant conflicts with existing records") from exc
+        raise HTTPException(status_code=409, detail="Operation conflicts with existing records") from exc
 
 
 @router.post("/players", response_model=PlayerOutput, status_code=201)
