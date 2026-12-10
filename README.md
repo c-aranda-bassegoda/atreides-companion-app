@@ -15,25 +15,30 @@ See the [glossary](docs/glossary.md) for base-game terms and the information the
 ```bash
 uv python install
 uv sync
+cp .env.example .env
 docker compose up -d --wait
 uv run alembic upgrade head
 ```
 
-Compose stores database data in a named volume and exposes PostgreSQL only on localhost. The default local connection is `postgresql+psycopg://atreides:atreides@localhost:5432/atreides`; set `DATABASE_URL` to use another database. These credentials are for local development only.
+Copy `.env.example` only when first setting up; edit `.env` to configure the local database. Compose and the application use the same `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` and `POSTGRES_PORT` values. `POSTGRES_HOST` is used by the application, and `POSTGRES_TEST_DB` names the separate test database. The example credentials are for local development only. `.env` is ignored by Git; do not commit real credentials.
+
+Compose stores database data in a named volume and exposes PostgreSQL only on localhost. PostgreSQL uses its initialization variables only when the volume is first created: changing the user, password or database name in `.env` later does not change an existing database. Change existing credentials in PostgreSQL as well, or explicitly create a fresh volume only when its data can be discarded.
+
+The API and Alembic read `.env` and environment variables; environment variables take precedence for the same setting. For deployments, set a complete `DATABASE_URL` in the process environment to override the local fields. Use the deployment platform's secret management for credentials. The app can run without `.env` when this URL is provided.
 
 For database-backed tests, create a separate database once:
 
 ```bash
-docker compose exec db createdb -U atreides atreides_test
+docker compose exec db sh -c 'createdb -U "$POSTGRES_USER" "$POSTGRES_TEST_DB"'
 ```
 
 Apply the migrations to the test database:
 
 ```bash
-DATABASE_URL=postgresql+psycopg://atreides:atreides@localhost:5432/atreides_test uv run alembic upgrade head
+uv run alembic -x database=test upgrade head
 ```
 
-Tests default to this separate database. If you set `DATABASE_URL` before running tests, it overrides that default; never point tests at a database containing data you want to keep. Keep PostgreSQL running when using the pre-commit hook.
+Tests use the separate database built from `POSTGRES_TEST_DB`, ignoring `DATABASE_URL`. Set `TEST_DATABASE_URL` only to select a different dedicated test database; never point it at a database containing data you want to keep. Keep PostgreSQL running when using the pre-commit hook.
 
 ### Enable the pre-commit hook
 

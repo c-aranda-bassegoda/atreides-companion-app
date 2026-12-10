@@ -3,14 +3,15 @@ from logging.config import fileConfig
 from alembic import context
 from sqlalchemy import engine_from_config, pool
 
+from app.config import database_url
 from app.db import models  # noqa: F401
 from app.db.base import Base
-from app.db.session import DATABASE_URL
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config
-config.set_main_option("sqlalchemy.url", DATABASE_URL.replace("%", "%%"))
+testing = context.get_x_argument(as_dictionary=True).get("database") == "test"
+config.set_main_option("sqlalchemy.url", database_url(testing=testing).render_as_string(hide_password=False).replace("%", "%%"))
 
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.
