@@ -24,3 +24,11 @@ def test_update_schemas_express_omission_without_allowing_null() -> None:
     assert faction["properties"]["player_id"]["type"] == "integer"
     card_name = schemas["TreacheryUpdate"]["properties"]["card_name"]
     assert {item["type"] for item in card_name["anyOf"]} == {"string", "null"}
+
+
+def test_session_detail_describes_nested_participants() -> None:
+    schemas = app.openapi()["components"]["schemas"]
+    detail = schemas["SessionDetail"]["properties"]
+    assert detail["players"]["items"]["$ref"].endswith("/SessionPlayer")
+    assert detail["factions"]["items"]["$ref"].endswith("/SessionFaction")
+    assert set(schemas["SessionFaction"]["required"]) == {"id", "name", "player_id"}

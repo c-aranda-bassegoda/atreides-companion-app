@@ -34,7 +34,7 @@
 ## 6. API and testability review
 
 - [x] 6.1 Support partial faction updates and align PATCH nullability with validation and OpenAPI; verify omitted, null and valid values with API and schema tests.
-- [ ] 6.2 Replace generated observation routes with explicit typed endpoints; verify existing observation behavior and OpenAPI tests pass.
-- [ ] 6.3 Move shared database dependencies, scoped lookups and transaction handling out of router modules; verify session isolation and API tests pass.
-- [ ] 6.4 Define typed nested session player and faction responses; verify their API and OpenAPI representations.
+- [x] 6.2 Replace generated observation routes with explicit typed endpoints; verify existing observation behavior and OpenAPI tests pass.
+- [x] 6.3 Move shared database dependencies, scoped lookups and transaction handling out of router modules; verify session isolation and API tests pass.
+- [x] 6.4 Define typed nested session player and faction responses; verify their API and OpenAPI representations.
 - [ ] 6.5 Split observation tests by behavior and inject isolated database sessions without mutating environment variables; run PostgreSQL-backed tests, Ruff, ty and coverage checks.

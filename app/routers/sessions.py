@@ -1,15 +1,12 @@
-from typing import Annotated
-
-from fastapi import APIRouter, Depends, HTTPException, Response, status
+from fastapi import APIRouter, Response, status
 from sqlalchemy import select
-from sqlalchemy.orm import Session
 
 from ..db.models import Faction, GameSession, Player
-from ..db.session import get_db
+from ..dependencies import Db
 from ..schemas.sessions import SessionDetail, SessionInput, SessionOutput, SessionUpdate
+from ..services import find_session
 
 router = APIRouter(prefix="/sessions", tags=["sessions"], responses={404: {"description": "Session not found"}})
-Db = Annotated[Session, Depends(get_db)]
 
 
 
@@ -18,11 +15,6 @@ Db = Annotated[Session, Depends(get_db)]
 
 
 
-def find_session(db: Session, session_id: int) -> GameSession:
-    result = db.get(GameSession, session_id)
-    if result is None:
-        raise HTTPException(status_code=404, detail="Session not found")
-    return result
 
 
 @router.post("", response_model=SessionOutput, status_code=status.HTTP_201_CREATED)

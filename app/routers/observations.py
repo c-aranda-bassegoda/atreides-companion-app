@@ -1,5 +1,4 @@
 from fastapi import APIRouter, HTTPException, Response
-from pydantic import BaseModel
 from sqlalchemy import select
 
 from ..db.models import (
@@ -9,6 +8,7 @@ from ..db.models import (
     TraitorObservation,
     TreacheryObservation,
 )
+from ..dependencies import Db
 from ..schemas.observations import (
     HoldingInput,
     HoldingOutput,
@@ -22,97 +22,99 @@ from ..schemas.observations import (
     TreacheryOutput,
     TreacheryUpdate,
 )
-from .participants import get_item, save
-from .sessions import Db, find_session
+from ..services import (
+    create_observation,
+    delete_observation,
+    find_observation,
+    find_participant,
+    list_observations,
+    save,
+    update_observation,
+)
 
 router = APIRouter(prefix="/sessions/{session_id}", tags=["observations"], responses={404: {"description": "Resource not found"}, 409: {"description": "Conflicting record"}})
 
+@router.post("/treachery-observations", response_model=TreacheryOutput, status_code=201)
+def create_treachery(session_id: int, payload: TreacheryInput, db: Db):
+    return create_observation(db, TreacheryObservation, session_id, payload.model_dump())
 
 
+@router.get("/treachery-observations", response_model=list[TreacheryOutput])
+def list_treachery(session_id: int, db: Db):
+    return list_observations(db, TreacheryObservation, session_id, TreacheryObservation.id)
 
 
+@router.get("/treachery-observations/{item_id}", response_model=TreacheryOutput)
+def read_treachery(session_id: int, item_id: int, db: Db):
+    return find_observation(db, TreacheryObservation, session_id, item_id)
 
 
+@router.patch("/treachery-observations/{item_id}", response_model=TreacheryOutput)
+def update_treachery(session_id: int, item_id: int, payload: TreacheryUpdate, db: Db):
+    return update_observation(db, TreacheryObservation, session_id, item_id, payload.model_dump(exclude_unset=True))
 
 
+@router.delete("/treachery-observations/{item_id}", status_code=204)
+def delete_treachery(session_id: int, item_id: int, db: Db):
+    delete_observation(db, TreacheryObservation, session_id, item_id)
+    return Response(status_code=204)
 
 
+@router.post("/traitor-observations", response_model=TraitorOutput, status_code=201)
+def create_traitor(session_id: int, payload: TraitorInput, db: Db):
+    return create_observation(db, TraitorObservation, session_id, payload.model_dump())
 
 
+@router.get("/traitor-observations", response_model=list[TraitorOutput])
+def list_traitor(session_id: int, db: Db):
+    return list_observations(db, TraitorObservation, session_id, TraitorObservation.id)
 
 
+@router.get("/traitor-observations/{item_id}", response_model=TraitorOutput)
+def read_traitor(session_id: int, item_id: int, db: Db):
+    return find_observation(db, TraitorObservation, session_id, item_id)
 
 
+@router.patch("/traitor-observations/{item_id}", response_model=TraitorOutput)
+def update_traitor(session_id: int, item_id: int, payload: TraitorUpdate, db: Db):
+    return update_observation(db, TraitorObservation, session_id, item_id, payload.model_dump(exclude_unset=True))
 
 
+@router.delete("/traitor-observations/{item_id}", status_code=204)
+def delete_traitor(session_id: int, item_id: int, db: Db):
+    delete_observation(db, TraitorObservation, session_id, item_id)
+    return Response(status_code=204)
 
 
+@router.post("/spice-deck-observations", response_model=SpiceOutput, status_code=201)
+def create_spice(session_id: int, payload: SpiceInput, db: Db):
+    return create_observation(db, SpiceObservation, session_id, payload.model_dump())
 
 
-
-def register_observations(path, model, input_schema, update_schema, output_schema, nullable_fields):
-    def find(db, session_id, item_id):
-        find_session(db, session_id)
-        item = db.get(model, item_id)
-        if item is None or item.session_id != session_id:
-            raise HTTPException(status_code=404, detail="Observation not found")
-        return item
-
-    def create(session_id: int, payload: BaseModel, db: Db):
-        find_session(db, session_id)
-        values = payload.model_dump()
-        if "faction_id" in values:
-            get_item(db, Faction, session_id, values["faction_id"])
-        item = model(session_id=session_id, **values)
-        db.add(item)
-        save(db)
-        db.refresh(item)
-        return item
-
-    def listing(session_id: int, db: Db):
-        find_session(db, session_id)
-        stmt = select(model).where(model.session_id == session_id)
-        stmt = stmt.order_by(model.position, model.id) if model is SpiceObservation else stmt.order_by(model.id)
-        return list(db.scalars(stmt))
-
-    def read(session_id: int, item_id: int, db: Db):
-        return find(db, session_id, item_id)
-
-    def update(session_id: int, item_id: int, payload: BaseModel, db: Db):
-        item = find(db, session_id, item_id)
-        values = payload.model_dump(exclude_unset=True)
-        for key, value in values.items():
-            if value is None and key not in nullable_fields:
-                raise HTTPException(status_code=422, detail=f"{key} cannot be null")
-        if "faction_id" in values:
-            get_item(db, Faction, session_id, values["faction_id"])
-        for key, value in values.items():
-            setattr(item, key, value)
-        save(db)
-        return item
-
-    def delete(session_id: int, item_id: int, db: Db):
-        db.delete(find(db, session_id, item_id))
-        save(db)
-        return Response(status_code=204)
-
-    create.__annotations__["payload"] = input_schema
-    update.__annotations__["payload"] = update_schema
-    router.add_api_route(path, create, methods=["POST"], response_model=output_schema, status_code=201, name=f"create_{model.__tablename__}")
-    router.add_api_route(path, listing, methods=["GET"], response_model=list[output_schema], name=f"list_{model.__tablename__}")
-    router.add_api_route(path + "/{item_id}", read, methods=["GET"], response_model=output_schema, name=f"get_{model.__tablename__}")
-    router.add_api_route(path + "/{item_id}", update, methods=["PATCH"], response_model=output_schema, name=f"update_{model.__tablename__}")
-    router.add_api_route(path + "/{item_id}", delete, methods=["DELETE"], status_code=204, name=f"delete_{model.__tablename__}")
+@router.get("/spice-deck-observations", response_model=list[SpiceOutput])
+def list_spice(session_id: int, db: Db):
+    return list_observations(db, SpiceObservation, session_id, SpiceObservation.position, SpiceObservation.id)
 
 
-register_observations("/treachery-observations", TreacheryObservation, TreacheryInput, TreacheryUpdate, TreacheryOutput, {"card_name", "context"})
-register_observations("/traitor-observations", TraitorObservation, TraitorInput, TraitorUpdate, TraitorOutput, {"context"})
-register_observations("/spice-deck-observations", SpiceObservation, SpiceInput, SpiceUpdate, SpiceOutput, {"context"})
+@router.get("/spice-deck-observations/{item_id}", response_model=SpiceOutput)
+def read_spice(session_id: int, item_id: int, db: Db):
+    return find_observation(db, SpiceObservation, session_id, item_id)
+
+
+@router.patch("/spice-deck-observations/{item_id}", response_model=SpiceOutput)
+def update_spice(session_id: int, item_id: int, payload: SpiceUpdate, db: Db):
+    return update_observation(db, SpiceObservation, session_id, item_id, payload.model_dump(exclude_unset=True))
+
+
+@router.delete("/spice-deck-observations/{item_id}", status_code=204)
+def delete_spice(session_id: int, item_id: int, db: Db):
+    delete_observation(db, SpiceObservation, session_id, item_id)
+    return Response(status_code=204)
 
 
 @router.get("/spice-holdings/{faction_id}", response_model=HoldingOutput)
 def read_holding(session_id: int, faction_id: int, db: Db):
-    get_item(db, Faction, session_id, faction_id)
+    find_participant(db, Faction, session_id, faction_id)
     item = db.scalar(select(SpiceHolding).where(SpiceHolding.session_id == session_id, SpiceHolding.faction_id == faction_id))
     if item is None:
         raise HTTPException(status_code=404, detail="Holding not found")
@@ -121,7 +123,7 @@ def read_holding(session_id: int, faction_id: int, db: Db):
 
 @router.put("/spice-holdings/{faction_id}", response_model=HoldingOutput)
 def put_holding(session_id: int, faction_id: int, payload: HoldingInput, db: Db):
-    get_item(db, Faction, session_id, faction_id)
+    find_participant(db, Faction, session_id, faction_id)
     item = db.scalar(select(SpiceHolding).where(SpiceHolding.session_id == session_id, SpiceHolding.faction_id == faction_id))
     if item is None:
         item = SpiceHolding(session_id=session_id, faction_id=faction_id)

@@ -2,8 +2,9 @@ from fastapi import APIRouter, HTTPException, Response
 from sqlalchemy import select
 
 from ..db.models import Note
+from ..dependencies import Db
 from ..schemas.notes import NoteInput, NoteOutput, NoteUpdate
-from .sessions import Db, find_session
+from ..services import find_session
 
 router = APIRouter(prefix="/sessions/{session_id}/notes", tags=["notes"], responses={404: {"description": "Resource not found"}})
 
