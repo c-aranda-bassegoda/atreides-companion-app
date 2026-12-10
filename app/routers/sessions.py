@@ -1,29 +1,21 @@
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Response, status
-from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from ..database import get_db
-from ..models import Faction, GameSession, Player
+from ..db.models import Faction, GameSession, Player
+from ..db.session import get_db
+from ..schemas.sessions import SessionDetail, SessionInput, SessionOutput
 
 router = APIRouter(prefix="/sessions", tags=["sessions"], responses={404: {"description": "Session not found"}})
 Db = Annotated[Session, Depends(get_db)]
 
 
-class SessionInput(BaseModel):
-    name: str = Field(min_length=1, max_length=200)
 
 
-class SessionOutput(SessionInput):
-    model_config = ConfigDict(from_attributes=True)
-    id: int
 
 
-class SessionDetail(SessionOutput):
-    players: list[dict]
-    factions: list[dict]
 
 
 def find_session(db: Session, session_id: int) -> GameSession:

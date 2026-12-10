@@ -1,44 +1,27 @@
-from enum import StrEnum
-
 from fastapi import APIRouter, HTTPException, Response
-from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
-from ..models import Faction, Player
+from ..db.models import Faction, Player
+from ..schemas.participants import (
+    FactionInput,
+    FactionOutput,
+    PlayerInput,
+    PlayerOutput,
+)
 from .sessions import Db, find_session
 
 router = APIRouter(prefix="/sessions/{session_id}", tags=["participants"], responses={404: {"description": "Resource not found"}, 409: {"description": "Conflicting record"}})
 
 
-class FactionName(StrEnum):
-    atreides = "atreides"
-    harkonnen = "harkonnen"
-    emperor = "emperor"
-    fremen = "fremen"
-    bene_gesserit = "bene_gesserit"
-    spacing_guild = "spacing_guild"
 
 
-class PlayerInput(BaseModel):
-    name: str = Field(min_length=1, max_length=200)
 
 
-class PlayerOutput(PlayerInput):
-    model_config = ConfigDict(from_attributes=True)
-    id: int
-    session_id: int
 
 
-class FactionInput(BaseModel):
-    name: FactionName
-    player_id: int
 
 
-class FactionOutput(FactionInput):
-    model_config = ConfigDict(from_attributes=True)
-    id: int
-    session_id: int
 
 
 def get_item(db: Db, model: type[Player | Faction], session_id: int, item_id: int):

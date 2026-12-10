@@ -24,3 +24,9 @@
 - [x] 4.1 Add the base-game glossary and rulebook reference, and link it from the README; verify it covers phases, factions, card concepts, Harkonnen's extra card, and the distinction between holdings and deck observations.
 - [x] 4.2 Configure CI with a PostgreSQL service, apply migrations and run the pytest suite with the existing greater-than-80% coverage gate; verify the workflow configuration and PostgreSQL-backed suite pass.
 - [x] 4.3 Run the PostgreSQL-backed API suite, lint and type checks; verify data survives an application restart and report any failures.
+
+## 5. Code review: organization and configuration
+
+- [x] 5.1 Separate database base, connection and models into `app/db`, and group API schemas for sessions, participants, notes and observations under `app/schemas`; update imports and Alembic wiring, remove obsolete schemas, and verify existing API tests and migrations still work.
+- [ ] 5.2 Implement central environment and `.env` configuration shared with Compose, using single-source local PostgreSQL fields, safe URL construction, a separate test database and explicit deployment/test URL overrides; add `.env.example` and verify precedence, escaping and test isolation with meaningful tests.
+- [ ] 5.3 Document local and deployment configuration, test setup and existing PostgreSQL volume behavior; verify the documented setup and run Ruff, ty and the PostgreSQL-backed suite with the coverage gate.

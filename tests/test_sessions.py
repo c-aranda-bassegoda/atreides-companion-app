@@ -2,9 +2,9 @@ import asyncio
 
 import httpx
 
-from app.database import SessionLocal
+from app.db.models import TreacheryObservation
+from app.db.session import SessionLocal
 from app.main import app
-from app.models import TreacheryObservation
 
 
 def test_session_lifecycle_and_isolation() -> None:

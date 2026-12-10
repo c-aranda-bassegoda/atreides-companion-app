@@ -1,27 +1,17 @@
 from fastapi import APIRouter, HTTPException, Response
-from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
 
-from ..models import Note
+from ..db.models import Note
+from ..schemas.notes import NoteInput, NoteOutput, NoteUpdate
 from .sessions import Db, find_session
 
 router = APIRouter(prefix="/sessions/{session_id}/notes", tags=["notes"], responses={404: {"description": "Resource not found"}})
 
 
-class NoteInput(BaseModel):
-    title: str = Field(min_length=1, max_length=200)
-    content: str
 
 
-class NoteUpdate(BaseModel):
-    title: str | None = Field(default=None, min_length=1, max_length=200)
-    content: str | None = None
 
 
-class NoteOutput(NoteInput):
-    model_config = ConfigDict(from_attributes=True)
-    id: int
-    session_id: int
 
 
 def get_note(db: Db, session_id: int, note_id: int) -> Note:
