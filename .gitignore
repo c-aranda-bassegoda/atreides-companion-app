@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Locally supplied Dune artwork
+/frontend/resources/dune/*
+!/frontend/resources/dune/.gitkeep
